@@ -1,0 +1,22 @@
+<textarea id="input"></textarea>
+
+<button onclick="
+try {
+    const data = JSON.parse(document.getElementById('input').value);
+    const questions = data[0].item;
+
+    const output = questions.map(q => {
+        const idx = Number(q.correctResponse?.[0]) - 1;
+        const answer = q.answerChoices?.[idx];
+        return q.itemNo + ': ' + (answer?.identifier || '?');
+    }).join('\n');
+
+    document.getElementById('output').textContent = output;
+} catch (e) {
+    document.getElementById('output').textContent = 'Error: ' + e.message;
+}
+">
+Generate
+</button>
+
+<pre id="output"></pre>
